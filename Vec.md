@@ -54,7 +54,7 @@ Pop uses two usafe functions:
 
 Again, both of these uses are safe if the condition `len` < `cap` holds. Note that moving the last element from the vector leaves the location logically uninitialized.
 
-### insert
+### `insert`
 ```rust
 pub fn insert(&mut self, index: usize, element: T) {
     let len = self.len();
