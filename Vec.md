@@ -29,7 +29,7 @@ pub fn push(&mut self, value: T) {
     }
 }
 ```
-Push makes use of two unsafe functions:
+Push uses two unsafe functions:
 * `(*mut T)::add` is unsafe because in general pointer arithmetic can have [undefined behavior](https://doc.rust-lang.org/std/primitive.pointer.html#safety-4)
 * `ptr::write` is unsafe, because writing to a pointer is undefined if the pointer is not [valid](https://doc.rust-lang.org/std/ptr/index.html#safety) for write.
 
@@ -48,7 +48,7 @@ pub fn pop(&mut self) -> Option<T> {
     }
 }
 ```
-Pop makes use of two usafe functions:
+Pop uses two usafe functions:
 * `get_unchecked` is evidently unsafe and is used here for efficiency.
 * `ptr::read` is unsafe if the pointer is not [valid](https://doc.rust-lang.org/std/ptr/index.html#safety) for read.
 
