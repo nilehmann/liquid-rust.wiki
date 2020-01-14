@@ -52,7 +52,7 @@ Pop uses two usafe functions:
 * `get_unchecked` is evidently unsafe and is used here for efficiency.
 * `ptr::read` is unsafe if the pointer is not [valid](https://doc.rust-lang.org/std/ptr/index.html#safety) for read.
 
-Again, both of these uses are safe if the condition `len` < `cap` holds. Note that moving the last element from the vector leaves the location logically uninitialized.
+In this case, these uses are safe if the condition `len` < `cap` holds and the memory at `len` is initialized. Note that moving the last element from the vector leaves the location logically uninitialized.
 
 ### `insert`
 ```rust
