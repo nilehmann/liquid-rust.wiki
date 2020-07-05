@@ -83,3 +83,38 @@ fn () {
   union(r1, r2);
 }
 ```
+
+```rust
+// Vectors
+
+/**@
+(vec: &Vec<i32>, inc: i32) -> ()
+requires: [*vec -> Vec<{forall a. v: i32 | v == a}>]
+ensures: [*vec -> Vec<{forall a. v: i32 | v == a + inc}>]
+@*/
+fn inc(v: &mut Vec<i32>, inc: i32) {
+    for n in &mut v {
+        *n += b;
+    }
+}
+```
+
+```rust
+// Structs and interior mutability
+
+struct InteriorMut {
+    val: RefCell<i32>,
+}
+
+impl InteriorMut {
+    /**@
+    forall a.
+    (self: &InteriorMut, inc: i32) -> ()
+    requires: [*self.val -> RefCell<{v: i32 | v == a}>]
+    ensures: [*vec -> RefCell<{v: i32 | v == a + inc}>]
+    @*/
+    fn inc(&self, inc: i32) {
+        *self.val.borrow_mut() += inc;
+    }
+}
+```
