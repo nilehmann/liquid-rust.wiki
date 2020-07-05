@@ -111,7 +111,7 @@ impl InteriorMut {
     forall a.
     (self: &InteriorMut, inc: i32) -> ()
     requires: [*self.val -> RefCell<{v: i32 | v == a}>]
-    ensures: [*vec -> RefCell<{v: i32 | v == a + inc}>]
+    ensures: [*self.val -> RefCell<{v: i32 | v == a + inc}>]
     @*/
     fn inc(&self, inc: i32) {
         *self.val.borrow_mut() += inc;
